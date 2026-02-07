@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezzy | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0a;
+    --bg-card: #111111;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1a1;
+    --accent-primary: #3b82f6;
+    --accent-secondary: #8b5cf6;
+    --border-color: #1f1f1f;
+    --glow: rgba(59, 130, 246, 0.15);
+}
+
+body{
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animated gradient background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ================= NAVBAR ================= */
+header{
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+header.scrolled{
+    background: rgba(0, 0, 0, 0.95);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+nav{
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+nav ul{
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+    align-items: center;
+}
+
+nav a{
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+nav a::after{
+    content: '';
+    position: absolute;
+    bottom: -0.5rem;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    transition: width 0.3s ease;
+}
+
+nav a:hover{
+    color: var(--text-primary);
+}
+
+nav a:hover::after{
+    width: 100%;
+}
+
+.menu-toggle{
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 0.4rem;
+}
+
+.menu-toggle span{
+    width: 1.75rem;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* ================= HERO ================= */
+#hero{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 8rem 0 4rem;
+}
+
+#hero h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+}
+
+#hero span{
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient 4s linear infinite;
+}
+
+@keyframes gradient{
+    0%{ background-position: 0% center; }
+    50%{ background-position: 100% center; }
+    100%{ background-position: 0% center; }
+}
+
+#hero p{
+    max-width: 700px;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 0.2s forwards;
+}
+
+.btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 0.4s forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn:hover::before{
+    opacity: 1;
+}
+
+.btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(59, 130, 246, 0.4);
+}
+
+/* Floating orbs decoration */
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    pointer-events: none;
+    animation: float 20s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: #3b82f6;
+    top: 10%;
+    right: 10%;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: #8b5cf6;
+    bottom: 20%;
+    left: 5%;
+    animation-delay: 5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 30px) scale(0.9); }
+}
+
+/* ================= SECTIONS ================= */
+section{
+    padding: 8rem 2rem;
+    position: relative;
+}
+
+.section-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+section h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4rem;
+    position: relative;
+    display: inline-block;
+}
+
+section h2::after{
+    content: '';
+    position: absolute;
+    bottom: -0.75rem;
+    left: 0;
+    width: 4rem;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 2px;
+}
+
+/* ================= ABOUT ================= */
+#about{
+    background: linear-gradient(180deg, transparent, rgba(17, 17, 17, 0.5), transparent);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+#about p{
+    max-width: 900px;
+    color: var(--text-secondary);
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    line-height: 1.8;
+}
+
+#about a{
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+#about a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #3b82f6;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+#about a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+#about a:hover{
+    color: #8b5cf6;
+}
+
+/* ================= SKILLS ================= */
+.skills{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.skill-card{
+    background: var(--bg-card);
+    padding: 2.5rem 2rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    font-weight: 500;
+    font-size: 1.05rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.skill-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.skill-card:hover{
+    border-color: rgba(59, 130, 246, 0.5);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px var(--glow);
+}
+
+.skill-card:hover::before{
+    opacity: 1;
+}
+
+.skill-card:hover::after {
+    transform: scaleX(1);
+}
+
+.skill-card span {
+    position: relative;
+    z-index: 1;
+}
+
+/* ================= PROJECTS ================= */
+.projects{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.project-card{
+    background: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--border-color);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-card:hover{
+    transform: translateY(-8px);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 24px 48px var(--glow);
+}
+
+.project-card:hover::before{
+    opacity: 1;
+}
+
+.project-card h3{
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 1;
+}
+
+.project-card p{
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+    flex-grow: 1;
+}
+
+.project-card a{
+    text-decoration: none;
+    color: #3b82f6;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+}
+
+.project-card a:hover{
+    color: #8b5cf6;
+    gap: 1rem;
+}
+
+/* ================= CONTACT ================= */
+#contact{
+    background: linear-gradient(180deg, transparent, rgba(17, 17, 17, 0.5));
+    border-top: 1px solid var(--border-color);
+}
+
+form{
+    max-width: 700px;
+}
+
+form input, form textarea{
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+}
+
+form input::placeholder, form textarea::placeholder{
+    color: var(--text-secondary);
+}
+
+form input:focus, form textarea:focus{
+    outline: none;
+    border-color: #3b82f6;
+    background: var(--bg-secondary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+form button{
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-family: 'Inter', sans-serif;
+}
+
+form button:active{
+    transform: translateY(0);
+}
+
+/* ================= FOOTER ================= */
+footer{
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 1024px){
+    nav {
+        padding: 1.5rem;
+    }
+    
+    section{
+        padding: 6rem 1.5rem;
+    }
+}
+
+@media(max-width: 768px){
+    nav ul{
+        position: fixed;
+        left: -100%;
+        top: 4.5rem;
+        flex-direction: column;
+        background: rgba(0, 0, 0, 0.98);
+        backdrop-filter: blur(20px);
+        width: 100%;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        transition: left 0.3s ease;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    nav ul.active{
+        left: 0;
+    }
+    
+    .menu-toggle{
+        display: flex;
+    }
+    
+    .hero-content {
+        padding: 6rem 0 3rem;
+    }
+    
+    section{
+        padding: 5rem 1.5rem;
+    }
+    
+    .projects{
+        grid-template-columns: 1fr;
+    }
+    
+    .skills{
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+}
+
+@media(max-width: 480px){
+    nav {
+        padding: 1rem;
+    }
+    
+    section{
+        padding: 4rem 1rem;
+    }
+    
+    .hero-content {
+        padding: 5rem 0 2rem;
+    }
+    
+    section h2{
+        margin-bottom: 3rem;
+    }
+    
+    .skills{
+        grid-template-columns: 1fr;
+    }
+    
+    .projects{
+        gap: 1.5rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<h2>Rezzy | Portfolio </h2> 
+<div class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<ul id="nav-menu">
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section id="hero">
+<div class="hero-orb orb-1"></div>
+<div class="hero-orb orb-2"></div>
+<div class="hero-content">
+<h1>I'm <span>Rezzy</span></h1>
+<p>A skilled digital creator specializing in Minecraft plugin development, YouTube video editing, graphic design, and Discord bot development. Transforming ideas into engaging digital experiences.</p>
+<a href="#projects" class="btn"><span>View My Work</span></a>
+</div>
+</section>
+
+<section id="about">
+<div class="section-container">
+  <h2>About Me</h2>
+  <p>
+    I create custom Minecraft plugins, edit YouTube videos, design graphics, and build Discord bots with features like moderation, tickets, and auto-role. I deliver clean, reliable, and creative solutions for every project. Check out my YouTube channel: <a href="https://www.youtube.com/@rezzy550" target="_blank" rel="noopener">Best Channel ever <3</a>
+  </p>
+</div>
+</section>
+
+<section id="skills">
+<div class="section-container">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill-card"><span>Minecraft Plugin Development</span></div>
+    <div class="skill-card"><span>YouTube Video Editing</span></div>
+    <div class="skill-card"><span>Graphics Design</span></div>
+    <div class="skill-card"><span>Discord Bot Development</span></div>
+    <div class="skill-card"><span>Minecraft Server Development</span></div>
+  </div>
+</div>
+</section>
+
+<section id="projects">
+<div class="section-container">
+<h2>Selected Projects</h2>
+<div class="projects">
+<div class="project-card">
+  <h3>Thumbnails</h3>
+  <p>Explore my most recent YouTube thumbnails, showcasing modern designs, creative visuals, and professional branding for engaging content.</p>
+  <a href="thumbnails.html">View Project →</a>
+</div>
+
+<div class="project-card">
+<h3>Minecraft Plugins</h3>
+<p>Innovative, high-quality plugins designed to enhance gameplay and server functionality. Coming soon with exciting features and improvements.</p>
+<p>Coming Soon!</p>
+<a href="#">View Project →</a>
+</div>
+
+<div class="project-card">
+<h3>Discord Bots</h3>
+<p>Advanced, customizable bots to improve server management and user experience. Feature-rich solutions for community engagement.</p>
+<p>Coming Soon!</p>
+<a href="#">View Project →</a>
+</div>
+
+<div class="project-card">
+<h3>Video Editing</h3>
+<p>High-quality, engaging, and creative content tailored for YouTube and other platforms. Professional editing services coming soon.</p>
+<p>Coming Soon!</p>
+<a href="#">View Project →</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="section-container">
+<h2>Contact</h2>
+<form id="contact-form">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button class="btn" type="submit"><span>Send Message</span></button>
+</form>
+</div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Rezzy Portfolio. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+// EmailJS initialization
+(function(){
+    emailjs.init("kqMTOBczTa50zxNju");
+})();
+
+// Contact form submission
+document.getElementById("contact-form").addEventListener("submit", function(event){
+    event.preventDefault();
+    
+    emailjs.sendForm("service_ci9mu16","template_vdpo1ku", this)
+    .then(function(){
+        alert("Message sent successfully!");
+        document.getElementById("contact-form").reset();
+    }, function(error){
+        alert("Failed to send message. Please try again.");
+    });
+});
+
+// Mobile menu toggle
+function toggleMenu(){
+    const menu = document.getElementById('nav-menu');
+    menu.classList.toggle('active');
+}
+
+// Close menu when clicking a link
+document.querySelectorAll('#nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById('nav-menu').classList.remove('active');
+    });
+});
+
+// Header scroll effect
+window.addEventListener('scroll', function(){
+    const header = document.querySelector('header');
+    if(window.scrollY > 50){
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+</script>
+
+</body>
+</html>

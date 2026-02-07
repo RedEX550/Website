@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thumbnails | Rezzy Portfolio</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #0a0a0a;
+      --bg-card: #111111;
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1a1;
+      --accent-primary: #3b82f6;
+      --accent-secondary: #8b5cf6;
+      --border-color: #1f1f1f;
+      --glow: rgba(59, 130, 246, 0.15);
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Animated gradient background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    header.scrolled {
+      background: rgba(0, 0, 0, 0.95);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    nav {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    nav h2 a {
+      text-decoration: none;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 0.4rem;
+    }
+
+    .menu-toggle span {
+      width: 1.75rem;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 140px 2rem 80px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient 4s linear infinite;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+      100% { background-position: 0% center; }
+    }
+
+    .page-header p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      border-radius: 0.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: rgba(59, 130, 246, 0.5);
+      transform: translateX(-5px);
+      box-shadow: 0 8px 24px var(--glow);
+    }
+
+    .section {
+      margin-bottom: 6rem;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -0.75rem;
+      left: 0;
+      width: 4rem;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      border-radius: 2px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      aspect-ratio: 16/9;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px var(--glow);
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    .gallery-item:hover::before {
+      opacity: 1;
+    }
+
+    /* Loading animation */
+    .gallery-item {
+      opacity: 0;
+      animation: fadeIn 0.6s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Stagger animation for gallery items */
+    .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+    .gallery-item:nth-child(2) { animation-delay: 0.15s; }
+    .gallery-item:nth-child(3) { animation-delay: 0.2s; }
+    .gallery-item:nth-child(4) { animation-delay: 0.25s; }
+    .gallery-item:nth-child(5) { animation-delay: 0.3s; }
+    .gallery-item:nth-child(6) { animation-delay: 0.35s; }
+    .gallery-item:nth-child(7) { animation-delay: 0.4s; }
+    .gallery-item:nth-child(8) { animation-delay: 0.45s; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 6rem;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media(max-width: 1024px) {
+      nav {
+        padding: 1.5rem;
+      }
+
+      .container {
+        padding: 120px 1.5rem 60px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+    }
+
+    @media(max-width: 768px) {
+      nav ul {
+        position: fixed;
+        left: -100%;
+        top: 4.5rem;
+        flex-direction: column;
+        background: rgba(0, 0, 0, 0.98);
+        backdrop-filter: blur(20px);
+        width: 100%;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        transition: left 0.3s ease;
+        border-bottom: 1px solid var(--border-color);
+      }
+      
+      nav ul.active {
+        left: 0;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+
+      .container {
+        padding: 110px 1.5rem 50px;
+      }
+
+      .page-header {
+        margin-bottom: 4rem;
+      }
+
+      .section {
+        margin-bottom: 5rem;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+    }
+
+    @media(max-width: 480px) {
+      nav {
+        padding: 1rem;
+      }
+
+      .container {
+        padding: 100px 1rem 40px;
+      }
+
+      .page-header {
+        margin-bottom: 3rem;
+      }
+
+      .section {
+        margin-bottom: 4rem;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <nav>
+      <h2><a href="index.html">Rezzy | Portfolio </a></h2> 
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul id="nav-menu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Project Thumbnails</h1>
+      <p>A curated collection of my best YouTube thumbnail designs, featuring modern aesthetics, creative visuals, and professional branding.</p>
+      <a href="index.html" class="back-btn">← Back to Home</a>
+    </div>
+    
+    <div class="section">
+      <h2 class="section-title">IRL / Basic Thumbnails</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://img.youtube.com/vi/pLAwIENdJhg/maxresdefault.jpg" alt="IRL Thumbnail 1">
+        </div>
+        <div class="gallery-item">
+          <img src="https://img.youtube.com/vi/8zHlVcwhgGk/maxresdefault.jpg" alt="IRL Thumbnail 2">
+        </div>
+        <div class="gallery-item">
+          <img src="https://img.youtube.com/vi/Jj9vTKXaGm0/maxresdefault.jpg" alt="IRL Thumbnail 3">
+        </div>
+        <div class="gallery-item">
+          <img src="https://img.youtube.com/vi/YUBEsa0Y70k/maxresdefault.jpg" alt="IRL Thumbnail 4">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/IXKCMum.png" alt="IRL Thumbnail 5">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/23K0Dkt.jpeg" alt="IRL Thumbnail 6">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Minecraft Thumbnails</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/AJTTgSD.png" alt="Minecraft Thumbnail 1">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/cOaXsaW.png" alt="Minecraft Thumbnail 2">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/94xjkPU.png" alt="Minecraft Thumbnail 3">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/ZT3b2Vi.png" alt="Minecraft Thumbnail 4">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/WwUA7Hd.png" alt="Minecraft Thumbnail 5">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/ZjL29oU.png" alt="Minecraft Thumbnail 6">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/NuyRO5n.png" alt="Minecraft Thumbnail 6">
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Game Thumbnails</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/SKK6fkl.jpeg" alt="Game Thumbnail 1">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/lWWZCzX.png" alt="Game Thumbnail 2">
+        </div>
+        <div class="gallery-item">
+          <img src="https://i.imgur.com/xakFx7l.jpeg" alt="Game Thumbnail 3">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Rezzy Portfolio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMenu() {
+      const menu = document.getElementById('nav-menu');
+      menu.classList.toggle('active');
+    }
+
+    // Close menu when clicking a link
+    document.querySelectorAll('#nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav-menu').classList.remove('active');
+      });
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
